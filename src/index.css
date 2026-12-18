@@ -1,0 +1,75 @@
+:root {
+  --bg: #eef2f6;
+  --surface: #ffffff;
+  --ink: #14202b;
+  --muted: #4d5d6c;
+  --line: #cfd8e1;
+  --accent: #1f6feb;
+  --accent-ink: #ffffff;
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --bg: #0e141b;
+  --surface: #151d27;
+  --ink: #e6edf3;
+  --muted: #9aabbb;
+  --line: #28323e;
+  --accent: #58a6ff;
+  --accent-ink: #0e141b;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.page { max-width: 40rem; margin: 0 auto; padding: 4rem 1.5rem; }
+
+.top { display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; }
+
+h1 { margin: 0; font-size: clamp(1.6rem, 4vw, 2.2rem); line-height: 1.2; letter-spacing: -0.01em; }
+
+.lead { margin: 1.5rem 0 2rem; color: var(--muted); max-width: 34rem; }
+
+.switch {
+  position: relative; flex: none; width: 4.25rem; height: 2.25rem; padding: 0;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--surface);
+  cursor: pointer; transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.switch-thumb {
+  position: absolute; top: 0.2rem; left: 0.2rem; display: grid; place-items: center;
+  width: 1.75rem; height: 1.75rem; border-radius: 50%;
+  background: var(--accent); color: var(--accent-ink); font-size: 1rem;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+.switch[aria-checked="true"] .switch-thumb { transform: translateX(2rem); }
+
+.switch:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.panel {
+  padding: 1.25rem 1.5rem; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--surface); transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.panel-title { margin: 0 0 0.5rem; color: var(--muted); font-size: 0.9rem; }
+
+pre {
+  margin: 0; overflow-x: auto; font-size: 1.05rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.note { margin-top: 2rem; color: var(--muted); font-size: 0.9rem; }
+
+@media (prefers-reduced-motion: reduce) {
+  body, .switch, .switch-thumb, .panel { transition: none; }
+}
