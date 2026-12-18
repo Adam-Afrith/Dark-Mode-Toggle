@@ -63,12 +63,6 @@ dark-mode-toggle/
         └── themeSlice.js
 ```
 
-## Possible improvements
-
-- Add a "system" option next to light and dark
-- Add tests with Vitest and React Testing Library
-- Deploy a live demo (for example on Vercel or Netlify) and link it here
-
 ## Author
 
 Mohamed Afrid - [GitHub](https://github.com/Adam-Afrith)
